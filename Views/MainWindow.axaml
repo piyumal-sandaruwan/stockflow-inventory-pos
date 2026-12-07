@@ -1,0 +1,67 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:InventoryManager.ViewModels"
+        xmlns:models="using:InventoryManager.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="1440" d:DesignHeight="960"
+        x:Class="InventoryManager.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="StockFlow — Smart Inventory &amp; POS"
+        Width="1200" Height="850" MinWidth="720" MinHeight="620"
+        WindowStartupLocation="CenterScreen" Background="{StaticResource PageBackground}">
+  <Window.DataContext><vm:MainWindowViewModel /></Window.DataContext>
+  <Grid ColumnDefinitions="Auto,*" Background="{StaticResource PageBackground}">
+    <Border Grid.Column="0" Background="{StaticResource SidebarBrush}" Width="{Binding SidebarWidth}">
+      <Grid RowDefinitions="Auto,* ,Auto" Margin="13,18,13,14">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="5,0,5,20">
+          <Border Width="38" Height="38" CornerRadius="11" Background="#2563EB"><PathIcon Data="M 5,7 L 12,3 L 19,7 L 19,17 L 12,21 L 5,17 Z M 12,3 L 12,12 M 19,7 L 12,12 M 5,7 L 12,12 M 12,12 L 12,21" Foreground="White" Width="22" Height="22"/></Border>
+          <StackPanel Grid.Column="1" IsVisible="{Binding IsSidebarExpanded}" VerticalAlignment="Center" Margin="11,0,0,0" Spacing="1"><TextBlock Text="StockFlow" FontSize="18" FontWeight="Bold" Foreground="White"/><TextBlock Text="SMART INVENTORY" FontSize="9" Foreground="#94A3B8"/></StackPanel>
+          <Button Grid.Column="2" Command="{Binding ToggleSidebarCommand}" Background="Transparent" BorderThickness="0" Padding="6" Foreground="#94A3B8" ToolTip.Tip="Expand or collapse navigation"><TextBlock Text="☰" FontSize="15"/></Button>
+        </Grid>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+          <ItemsControl ItemsSource="{Binding NavigationItems}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="models:NavigationItem">
+                <StackPanel>
+                  <TextBlock Text="{Binding Section}" IsVisible="{Binding IsSectionStart}" FontSize="9" FontWeight="Bold" Foreground="#64748B" Margin="10,16,0,6"/>
+                  <Button Classes="sidebar-item" Classes.selected="{Binding IsSelected}" Command="{Binding $parent[Window].((vm:MainWindowViewModel)DataContext).NavigateCommand}" CommandParameter="{Binding}" ToolTip.Tip="{Binding Title}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="10,10">
+                    <Button.Styles>
+                      <Style Selector="Button.sidebar-item:selected"><Setter Property="Background" Value="#1D4ED8"/><Setter Property="Foreground" Value="White"/></Style>
+                    </Button.Styles>
+                    <Grid ColumnDefinitions="26,*" ColumnSpacing="10"><TextBlock Text="{Binding Icon}" FontSize="17" HorizontalAlignment="Center" Foreground="{Binding LabelForeground}"/><TextBlock Grid.Column="1" Text="{Binding Title}" IsVisible="{Binding IsLabelVisible}" FontSize="11" VerticalAlignment="Center" Foreground="{Binding LabelForeground}"/></Grid>
+                  </Button>
+                </StackPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </ScrollViewer>
+        <Border Grid.Row="2" BorderBrush="#334155" BorderThickness="0,1,0,0" Padding="4,14,4,0" Margin="0,10,0,0">
+          <StackPanel Orientation="Horizontal" Spacing="10" HorizontalAlignment="Center">
+            <Border Width="36" Height="36" CornerRadius="18" Background="#DBEAFE"><TextBlock Text="AM" Foreground="#1D4ED8" FontSize="11" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+            <StackPanel IsVisible="{Binding IsSidebarExpanded}" VerticalAlignment="Center" Spacing="2"><TextBlock Text="Alex Morgan" Foreground="White" FontSize="11" FontWeight="SemiBold"/><TextBlock Text="Administrator" Foreground="#94A3B8" FontSize="10"/></StackPanel>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+    <Grid Grid.Column="1" RowDefinitions="Auto,*" MinWidth="0">
+      <Border Grid.Row="0" Background="White" BorderBrush="{StaticResource BorderBrush}" BorderThickness="0,0,0,1" Padding="25,13">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+          <StackPanel VerticalAlignment="Center" Spacing="3"><TextBlock Text="{Binding CurrentPageTitle}" FontSize="19" FontWeight="Bold"/><TextBlock Text="{Binding WelcomeMessage}" FontSize="11" Foreground="{StaticResource SecondaryTextBrush}"/></StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+            <Border Background="#F8FAFC" BorderBrush="{StaticResource BorderBrush}" BorderThickness="1" CornerRadius="8" Padding="10,0" Width="210"><Grid ColumnDefinitions="Auto,*" ColumnSpacing="8"><PathIcon Data="M 10,3 A 7,7 0 1 0 10,17 A 7,7 0 1 0 10,3 M 15,15 L 21,21" Foreground="#94A3B8" Width="15" Height="15" VerticalAlignment="Center"/><TextBox Grid.Column="1" Text="{Binding SearchText}" PlaceholderText="Search StockFlow..." Background="Transparent" BorderThickness="0" FontSize="11" VerticalContentAlignment="Center"/></Grid></Border>
+            <Button Background="Transparent" BorderThickness="0" Padding="8" ToolTip.Tip="Notifications"><PathIcon Data="M 18,9 A 6,6 0 0 0 6,9 C 6,16 3,16 3,18 L 21,18 C 21,16 18,16 18,9 M 10,21 L 14,21" Foreground="#475569" Width="17" Height="17"/></Button>
+            <Button Background="Transparent" BorderThickness="0" Padding="7" Command="{Binding ToggleScannerCommand}" ToolTip.Tip="Toggle mock scanner status"><StackPanel Orientation="Horizontal" Spacing="5"><Ellipse Width="7" Height="7" Fill="{Binding ScannerAccent}"/><TextBlock Text="{Binding ScannerStatus}" FontSize="10" Foreground="{StaticResource SecondaryTextBrush}"/></StackPanel></Button>
+            <Border Width="1" Height="26" Background="{StaticResource BorderBrush}"/>
+            <Button Classes="primary" Command="{Binding AddProductCommand}"><StackPanel Orientation="Horizontal" Spacing="6"><TextBlock Text="＋" Foreground="White" FontSize="15"/><TextBlock Text="Add Product" Foreground="White" FontSize="11"/></StackPanel></Button>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <ContentControl Content="{Binding CurrentPage}" Margin="0"/>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</Window>
+
+

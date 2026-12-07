@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:vm="using:InventoryManager.ViewModels" x:Class="InventoryManager.Views.PlaceholderView" x:DataType="vm:PlaceholderViewModel">
+  <Grid Margin="32" RowDefinitions="Auto,*" MinHeight="600">
+    <StackPanel Spacing="5"><TextBlock Text="{Binding Title}" FontSize="21" FontWeight="Bold"/><TextBlock Text="A preview of the StockFlow workspace." FontSize="12" Foreground="{StaticResource SecondaryTextBrush}"/></StackPanel>
+    <Border Grid.Row="1" Classes="surface-card" HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560" Padding="36">
+      <StackPanel Spacing="15" HorizontalAlignment="Center">
+        <Border Width="66" Height="66" CornerRadius="18" Background="#EFF6FF"><TextBlock Text="{Binding Icon}" FontSize="30" Foreground="{StaticResource PrimaryBrush}" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <TextBlock Text="{Binding Title}" FontSize="19" FontWeight="Bold" HorizontalAlignment="Center"/>
+        <TextBlock Text="{Binding Description}" FontSize="12" Foreground="{StaticResource SecondaryTextBrush}" TextWrapping="Wrap" TextAlignment="Center"/>
+        <Border Background="#EFF6FF" CornerRadius="8" Padding="12,8"><TextBlock Text="{Binding Status}" FontSize="11" Foreground="{StaticResource PrimaryBrush}" TextWrapping="Wrap" TextAlignment="Center"/></Border>
+      </StackPanel>
+    </Border>
+  </Grid>
+</UserControl>

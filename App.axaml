@@ -1,0 +1,18 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="InventoryManager.App"
+             xmlns:local="using:InventoryManager"
+             RequestedThemeVariant="Light">
+
+    <Application.DataTemplates>
+        <local:ViewLocator />
+    </Application.DataTemplates>
+
+    <Application.Styles>
+        <Fluent2Theme />
+        <StyleInclude Source="avares://InventoryManager/Styles/Colors.axaml" />
+        <StyleInclude Source="avares://InventoryManager/Styles/Typography.axaml" />
+        <StyleInclude Source="avares://InventoryManager/Styles/Buttons.axaml" />
+        <StyleInclude Source="avares://InventoryManager/Styles/Cards.axaml" />
+    </Application.Styles>
+</Application>
