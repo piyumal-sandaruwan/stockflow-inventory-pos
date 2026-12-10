@@ -19,7 +19,8 @@ The system aims to eliminate manual stock deduction by integrating a desktop POS
 - Automatic stock deduction after checkout
 - Sales and inventory analytics
 - Role-based access control
-- Dockerized MySQL database with persistent storage
+- Offline-first local SQLite storage with an EF Core migration
+- Optional MongoDB Atlas configuration for a future synchronization phase
 
 ## Technology Stack
 
@@ -31,9 +32,8 @@ The system aims to eliminate manual stock deduction by integrating a desktop POS
 | Architecture | MVVM |
 | Backend | ASP.NET Core Web API |
 | ORM | Entity Framework Core |
-| Database | MySQL |
-| Containerization | Docker, Docker Compose |
-| Persistent Storage | Docker Named Volumes |
+| Local Database | SQLite via Entity Framework Core |
+| Cloud Database | MongoDB Atlas via MongoDB.Driver (not synchronized yet) |
 | Mobile Application | .NET MAUI |
 | Real-Time Communication | SignalR |
 | Barcode Generation | ZXing.Net |
@@ -49,4 +49,8 @@ The system aims to eliminate manual stock deduction by integrating a desktop POS
 
 ## Development Status
 
-This project is currently under active development. The initial Avalonia project and dashboard UI have been created. Backend services, database integration, barcode automation, POS functionality, and mobile scanner integration are planned for subsequent development phases.
+This project is under active development. The Avalonia dashboard and local data infrastructure are present. Cloud synchronization, the API, POS workflows, and mobile scanner integration remain future phases.
+
+## Local Data Infrastructure
+
+The local database path is `%LOCALAPPDATA%\StockFlow\stockflow.db`. The initial schema is in `Infrastructure/Data/Migrations`; apply it with `dotnet ef database update` when ready to initialize a local database. The application does not contact Atlas or require internet access to start. For a later cloud phase, configure `MONGODB_URI` and `MONGODB_DATABASE`; synchronization is not implemented in this phase.

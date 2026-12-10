@@ -28,6 +28,8 @@ project.fragment.lock.json
 /barcode-build/
 /verify-build/
 /verify-labels-build/
+/offline-build/
+/migration-verify/
 
 # OS files
 .DS_Store
